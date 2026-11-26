@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan – Full-stack developer</title>
+<meta name="description" content="Portfolio of Alex Morgan, a full-stack developer building web products from interface to database.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="#top">Alex Morgan</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav">
+    <a href="#work">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <h1>I build the whole product, from the button to the database.</h1>
+      <p class="lead">Full-stack developer with 6 years of experience shipping React front ends, Node and Python APIs, and the PostgreSQL databases behind them.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="Interactive request flow diagram">
+      <div class="flow-track">
+        <div class="node" data-node="client"><strong>Browser</strong><span>React, TypeScript</span></div>
+        <div class="node" data-node="api"><strong>API</strong><span>Node, Express</span></div>
+        <div class="node" data-node="db"><strong>Database</strong><span>PostgreSQL</span></div>
+        <div class="packet" aria-hidden="true"></div>
+      </div>
+      <button class="btn primary" id="sendBtn" type="button">Send a request</button>
+      <p class="log" id="flowLog" role="status" aria-live="polite">Click to follow one request through the stack.</p>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head">
+      <h2>Selected projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="web" aria-pressed="false">Web apps</button>
+        <button class="chip" data-filter="api" aria-pressed="false">APIs</button>
+        <button class="chip" data-filter="tools" aria-pressed="false">Tools</button>
+      </div>
+    </div>
+    <div class="projects">
+      <article class="project" data-cat="web">
+        <h3>Shelfwise inventory</h3>
+        <p>Stock management for small shops with barcode scanning, low-stock alerts and supplier orders. Used by 140 stores.</p>
+        <ul class="tags"><li>React</li><li>Node</li><li>PostgreSQL</li></ul>
+        <div class="links"><a href="#">Live site</a><a href="#">Source</a></div>
+      </article>
+      <article class="project" data-cat="api">
+        <h3>Ledgerline payments API</h3>
+        <p>REST and webhook API for recurring billing. Handles 2M requests a day with idempotent retries and signed events.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Redis</li></ul>
+        <div class="links"><a href="#">Docs</a><a href="#">Source</a></div>
+      </article>
+      <article class="project" data-cat="web">
+        <h3>Trailmate</h3>
+        <p>Offline-first hiking planner. Routes sync when the phone reconnects, with conflict handling for shared trips.</p>
+        <ul class="tags"><li>Next.js</li><li>IndexedDB</li><li>MongoDB</li></ul>
+        <div class="links"><a href="#">Live site</a><a href="#">Source</a></div>
+      </article>
+      <article class="project" data-cat="tools">
+        <h3>deploy-notes CLI</h3>
+        <p>Command-line tool that writes release notes from merged pull requests. 1,800 weekly downloads on npm.</p>
+        <ul class="tags"><li>TypeScript</li><li>GitHub API</li></ul>
+        <div class="links"><a href="#">npm</a><a href="#">Source</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <h2>Stack, by layer</h2>
+    <div class="layers">
+      <div class="layer"><h3>Interface</h3><p>HTML, CSS, JavaScript, TypeScript, React, Next.js, accessibility testing</p></div>
+      <div class="layer"><h3>Server</h3><p>Node, Express, Python, FastAPI, REST, GraphQL, authentication</p></div>
+      <div class="layer"><h3>Data</h3><p>PostgreSQL, MongoDB, Redis, schema design, migrations, query tuning</p></div>
+      <div class="layer"><h3>Delivery</h3><p>Docker, GitHub Actions, AWS, Nginx, monitoring, automated tests</p></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <h2>About</h2>
+    <div class="about-text">
+      <p>I started as a front-end developer and moved down the stack because I wanted to fix problems at their source. Slow pages are often slow queries, and confusing screens are often confusing APIs.</p>
+      <p>I work best on small teams where one person can own a feature from design review to production. Outside work I contribute to open-source tools and run a local meetup for new developers.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <p class="lead">Open to full-time roles and freelance projects. I reply within two working days.</p>
+    <form id="contactForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <span class="error" data-for="name"></span>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <span class="error" data-for="email"></span>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      <span class="error" data-for="message"></span>
+      <button class="btn primary" type="submit">Send message</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Alex Morgan</p>
+  <p><a href="https://github.com/">GitHub</a> <a href="https://linkedin.com/">LinkedIn</a> <a href="mailto:hello@example.com">hello@example.com</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
